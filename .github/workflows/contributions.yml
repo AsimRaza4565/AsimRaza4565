@@ -1,0 +1,68 @@
+name: Update contribution graphs
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contributions
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Draw personal snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: AsimRaza4565
+          outputs: |
+            dist/personal-snake-light.svg?palette=github-light
+            dist/personal-snake-dark.svg?palette=github-dark
+
+      - name: Draw company snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: asim-rx
+          outputs: |
+            dist/company-snake-light.svg?palette=github-light
+            dist/company-snake-dark.svg?palette=github-dark
+
+      - name: Draw contribution counts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          draw() {
+            local name=$1 login=$2 total
+            total=$(gh api graphql -F login="$login" \
+              -f query='query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { totalContributions } } } }' \
+              --jq '.data.user.contributionsCollection.contributionCalendar.totalContributions')
+            [[ $total =~ ^[0-9]+$ ]] || { echo "No count for $login"; exit 1; }
+            for theme in light:#1f2328 dark:#e6edf3; do
+              echo "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 32\" width=\"880\" height=\"32\"><text x=\"16\" y=\"22\" font-family=\"-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif\" font-size=\"18\" fill=\"${theme#*:}\">$total contributions in the last year</text></svg>" \
+                > "dist/$name-count-${theme%%:*}.svg"
+            done
+          }
+          draw personal AsimRaza4565
+          draw company asim-rx
+
+      - name: Publish images to the output branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Update contribution graphs"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
