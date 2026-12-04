@@ -1,9 +1,6 @@
-<div>
+<div align="center">
 
-# Asim Raza  
-## Frontend Developer
-
-Building fast, scalable, and user-focused web applications.
+<img src="./assets/header.svg" alt="Asim Raza, Frontend Developer: React.js, Next.js, TypeScript" width="100%">
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://asimraza.me)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/asim-raza-689636324)
@@ -56,19 +53,12 @@ Frontend Developer with hands-on experience building, maintaining, and improving
 ### Personal Contributions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-count-dark.svg">
-  <img src="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-count-light.svg" alt="Personal contributions in the last year" width="100%">
-</picture><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-snake-dark.svg">
   <img src="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-snake-light.svg" alt="Personal contribution graph" width="100%">
 </picture>
 
 ### Company Contributions (asim-rx)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/company-count-dark.svg">
-  <img src="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/company-count-light.svg" alt="Company contributions in the last year" width="100%">
-</picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/company-snake-dark.svg">
   <img src="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/company-snake-light.svg" alt="Company contribution graph" width="100%">
