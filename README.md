@@ -58,8 +58,7 @@ Frontend Developer with hands-on experience building, maintaining, and improving
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-count-dark.svg">
   <img src="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-count-light.svg" alt="Personal contributions in the last year" width="100%">
-</picture>
-<picture>
+</picture><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-snake-dark.svg">
   <img src="https://raw.githubusercontent.com/AsimRaza4565/AsimRaza4565/output/personal-snake-light.svg" alt="Personal contribution graph" width="100%">
 </picture>
